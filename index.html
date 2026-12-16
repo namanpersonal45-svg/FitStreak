@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FitStreak | Activity Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>FitStreak</h1>
+        <p>Your daily movement, your progress!</p>
+    </header>
+
+    <main>
+        <section class="welcome">
+            <h2>Welcome to FitStreak!</h2>
+            <p>Track your activities and achieve your weekly goals.</p>
+        </section>
+
+        <section class="dashboard">
+            <h2>Your Activity Dashboard</h2>
+<div class="stat-card">
+    <h3>Weekly Goal Progress</h3>
+<label for="weeklyGoalInput">Set Weekly Goal (minutes):</label>
+
+<input
+    type="number"
+    id="weeklyGoalInput"
+    min="1"
+    value="300"
+>
+
+<button type="button" id="saveGoalButton">
+    Save Goal
+</button>
+    <p>
+        <span id="goalProgressText">0 / 300 minutes</span>
+    </p>
+
+    <div class="progress-container">
+        <div id="goalProgressBar" class="progress-bar"></div>
+    </div>
+<div class="stat-card">
+    <h3>Activity Breakdown</h3>
+    <canvas id="activityChart"></canvas>
+</div>
+    <p id="goalPercentage">0% completed</p>
+</div>
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>Active Minutes</h3>
+                    <p id="totalMinutes">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Active Days</h3>
+                    <p id="activeDays">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Weekly Goal</h3>
+                    <p id="weeklyGoal">300</p>
+                </div>
+            </div>
+            <div class="stat-card">
+    <h3>Smart Alerts</h3>
+
+    <p id="inactivityAlert">
+        Checking your activity...
+    </p>
+
+    <p id="goalAlert">
+        Checking your weekly goal...
+    </p>
+</div>
+        </section>
+
+        <section class="activity-form">
+            <h2>Log Your Activity</h2>
+
+            <form id="activityForm">
+
+                <label for="date">Date</label>
+                <input type="date" id="date" required>
+
+                <label for="activity">Activity</label>
+                <select id="activity" required>
+                    <option value="">Choose activity</option>
+                    <option value="Walking">Walking</option>
+                    <option value="Running">Running</option>
+                    <option value="Cycling">Cycling</option>
+                    <option value="Sports">Sports</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="minutes">Active Minutes</label>
+                <input type="number" id="minutes"
+                       min="1" placeholder="Enter minutes" required>
+
+                <label for="energy">Energy After Activity</label>
+                <select id="energy" required>
+                    <option value="">Choose rating</option>
+                    <option value="1">1 - Very low</option>
+                    <option value="2">2 - Low</option>
+                    <option value="3">3 - Moderate</option>
+                    <option value="4">4 - High</option>
+                    <option value="5">5 - Very high</option>
+                </select>
+
+                <button type="submit">Add Activity</button>
+
+            </form>
+        </section>
+<!-- Activity History Section -->
+        <section class="history">
+            <h2>Activity History</h2>
+<div class="filters">
+    <input
+        type="text"
+        id="searchActivity"
+        placeholder="Search activity..."
+    >
+
+    <select id="filterActivity">
+        <option value="All">All Activities</option>
+        <option value="Walking">Walking</option>
+        <option value="Running">Running</option>
+        <option value="Cycling">Cycling</option>
+        <option value="Sports">Sports</option>
+        <option value="Other">Other</option>
+    </select>
+</div>
+            <div id="activityHistory">
+                <p>No activities recorded yet.</p>
+            </div>
+        </section>
+        
+    </main>
+<script
+ src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
